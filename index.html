@@ -612,6 +612,46 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .ae-shot video{width:100%;height:auto;display:block;aspect-ratio:73/30;background:#000}
 .ae-in{margin:clamp(28px,3.5vw,48px) 0 clamp(36px,4.5vw,64px)}
 .ae-in figcaption{margin-top:12px;font-size:14px;color:var(--sub)}
+
+/* Duoreels case: dark stage, violet accent, its own type */
+.du{--duv:#8E6CFF;--dub:#3D8BFF;--dug:#3DE0A0}
+.du .media.du-m{background:radial-gradient(70% 80% at 50% 110%,#2a1260,#000 70%);}
+.du .phone img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.du .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.du .links a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;text-decoration:none}
+.du .links a.ghost{background:var(--tile);color:var(--ink)}
+.du .pill.live{background:#e9fbf3;color:#0f7a4f}
+:root[data-theme="dark"] .du .pill.live{background:#10291f;color:#3DE0A0}
+.du .browser{border-radius:18px;overflow:hidden;background:#0b0b0d;border:1px solid var(--line)}
+.du .browser .bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;background:#151518;color:#8a8a92;font:500 12px ui-monospace,Menlo,monospace}
+.du .browser .bar i{width:10px;height:10px;border-radius:50%;background:#2c2c30}
+.du .browser .bar span{margin-left:10px;flex:1;text-align:center}
+.du .browser .bar a{color:#B0B0B8;text-decoration:none}
+.du .browser .vp{position:relative;aspect-ratio:16/10;background:#000 center/cover no-repeat}
+.du .browser iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.du .webpair{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:clamp(14px,2vw,24px);align-items:end}
+.du .webpair .phone{width:100%}
+.du .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.du .posts img{width:100%;border-radius:16px;display:block}
+.du .t-dlogo{grid-column:span 4;background:#000;color:#fff;display:grid;place-items:center}
+.du .t-dlogo svg{width:42%;height:auto;filter:drop-shadow(0 0 28px rgba(142,108,255,.7))}
+.du .t-dlogo small{color:#8a8a92}
+.du .t-dword{grid-column:span 8;background:#000;color:#fff;display:grid;place-content:center;text-align:center;background-image:repeating-linear-gradient(115deg,rgba(142,108,255,.55) 0 22px,transparent 22px 70px)}
+.du .t-dword b{font:900 clamp(44px,7vw,96px)/.9 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.du .t-dword em{font:italic 400 clamp(36px,5.4vw,76px)/1 "Instrument Serif",Georgia,serif;color:var(--duv)}
+.du .t-dword small{color:#B0B0B8}
+.du .t-dcol{grid-column:span 7}
+.du .t-dtype{grid-column:span 5}
+.du .sw4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.du .sw4 div{font-size:13px}
+.du .sw4 i{display:block;aspect-ratio:1;border-radius:14px;margin-bottom:8px;border:1px solid var(--line)}
+.du .sw4 span{display:block;color:var(--sub);font-size:12px}
+.du .t-dtype .aa{font:900 72px/1 "Big Shoulders Display",Impact,sans-serif;margin-top:10px}
+.du .t-dtype p{margin-top:8px;color:var(--sub);font-size:13px;line-height:1.6}
+.du .chips{display:flex;flex-wrap:wrap;gap:8px}
+.du .chips span{padding:7px 12px;border-radius:999px;background:var(--tile);font-size:13px}
+.du .nextup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.du .webpair{grid-template-columns:1fr}.du .webpair .phone{width:60%;margin:0 auto}.du .t-dlogo,.du .t-dword,.du .t-dcol,.du .t-dtype{grid-column:1/-1}.du .nextup{grid-template-columns:1fr}.du .posts{grid-template-columns:1fr 1fr}}
 </style>
 
 <div id="app"></div>
@@ -646,6 +686,7 @@ const EMAIL="jinghan.design@gmail.com";
 const RESUME="https://drive.google.com/file/d/1GbJpCydifzkirsERXsUSoAH7qi489J3-/view?usp=sharing";
 const LINKEDIN="https://www.linkedin.com/in/jinghanfeng";
 const CASES=[
+ {id:"duo",name:"Duoreels",desc:"It takes two. A video review app that puts a creator and their editor on the same frame: notes on the exact second, versions passed back until it’s right. Built by a team of two, now in TestFlight beta.",ctx:"Independent product · Team of 2 · In beta",year:"2026",page:"case-duo",vid:"p/duo/launch.mp4",poster:"p/duo/poster.webp"},
  {id:"h24",name:"24 Hour Home Care",desc:"A client project with 24 Hour Home Care. Families caring for someone with a disability can check care hours left, plan the week with CarePilot and change visits without calling the office.",ctx:"ArtCenter Sponsored Studio",year:"2026",img:IMG.c_24h,page:"case-h24",vid:"h_all.mp4",poster:IMG.pf1},
  {id:"kami",name:"Kami",desc:"An AI co-pilot for product designers. Research, wireframes, hi‑fi screens and restyling happen in one conversation on one canvas, instead of across 16 different tools.",ctx:"AI product · Team of 3",year:"2025",img:IMG.c_kami,page:"case-kami",vid:VID.research},
  {id:"ath",name:"Aether",desc:"AR rehab games for stroke patients in hospital rehab rooms. Reaching, gripping and stepping become short missions, with a score and progress staff can review after each session.",ctx:"AR · Healthcare",year:"2024",img:"p/ath/cover.webp",page:"case-ath",vid:"p/ath/Aether_VR_v3_figma_layout.mp4",poster:"p/ath/ath_vr2_poster.webp"}
@@ -698,7 +739,8 @@ const vclip=(src,pos,alt)=>`<div class="shot"><video class="clip" src="${src}" p
 const pimg=(src,cap,w)=>`<figure class="pfig ${w?"w":""}"><button type="button" data-zoom="${cap}"><img src="${src}" alt="${cap}"></button><figcaption>${cap}</figcaption></figure>`;
 const phone=(src,alt)=>`<div class="phone"><img src="${src}" alt="${alt}"></div>`;
 
-const CSIDX={"case-h24":{t:"24 Hour Home Care",m:"ArtCenter Sponsored Studio · 2026",idx:[["c-ov","Overview"],["c-app","The app"],["c-mine","My part"],["c-brand","Brand"],["c-proc","Process"],["c-fb","Feedback"]]},
+const CSIDX={"case-duo":{t:"Duoreels",m:"Independent product · in beta · 2026",idx:[["d-ov","Overview"],["d-app","The product"],["d-web","Web app"],["d-launch","Launch"],["d-brand","Brand"],["d-next","Built with"]]},
+ "case-h24":{t:"24 Hour Home Care",m:"ArtCenter Sponsored Studio · 2026",idx:[["c-ov","Overview"],["c-app","The app"],["c-mine","My part"],["c-brand","Brand"],["c-proc","Process"],["c-fb","Feedback"]]},
  "case-ath":{t:"Aether",m:"AR stroke rehab · 2024",idx:[["a-ov","Overview"],["a-res","Research"],["a-app","The product"],["a-proc","Process"],["a-learn","Next steps"]]},
  "case-kami":{t:"Kami",m:"AI design co-pilot · 2025",idx:[["k-ov","Overview"],["k-app","The product"],["k-res","Research"],["k-proc","Process"],["k-learn","Learnings"]]}};
 function side(){
@@ -735,6 +777,73 @@ function about(){return `<section class="ab-top">
  <dl class="dl"><dt>Experience</dt><dd class="xp">${EXP.map(r=>`<div class="xi"><div class="xh"><b>${r[0]}</b><span>${r[2]}</span></div><div class="xr">${r[1]}<span>${r[3]}</span></div><p>${r[4]}</p></div>`).join("")}</dd>
   <dt>Education</dt><dd><div>B.S. Interaction Design, ArtCenter College of Design · GPA 3.64<span>2023–26</span></div></dd>
   <dt>Tools</dt><dd>${TOOLS}</dd><dt>Languages</dt><dd>English (professional), Mandarin (native)</dd></dl>`}
+const DUOMARK='<svg viewBox="30 24 190 210"><path fill="currentColor" fill-rule="evenodd" d="M36 75.782C36 73.4648 36.6709 71.1971 37.9316 69.2529C39.1924 67.3087 40.9891 65.7711 43.1047 64.8259L120.144 30.4039C121.21 29.9276 122.378 29.7255 123.542 29.816C124.706 29.9064 125.829 30.2865 126.809 30.9217C127.788 31.5569 128.593 32.427 129.151 33.4528C129.708 34.4786 130 35.6275 130 36.7949V72.4825C130 73.4437 130.198 74.3947 130.582 75.2761C130.965 76.1575 131.526 76.9505 132.23 77.6055C132.933 78.2606 133.764 78.7637 134.671 79.0836C135.577 79.4034 136.54 79.5332 137.499 79.4647L199.003 75.0715C200.92 74.9346 202.846 75.194 204.659 75.8338C206.471 76.4735 208.133 77.4798 209.54 78.7899C210.947 80.1 212.069 81.6859 212.837 83.4487C213.604 85.2115 214 87.1134 214 89.036V182.287C214 184.588 213.339 186.84 212.095 188.776C210.851 190.711 209.076 192.248 206.984 193.203L131.907 227.478C130.841 227.964 129.669 228.176 128.5 228.092C127.331 228.008 126.201 227.632 125.215 226.998C124.229 226.364 123.418 225.493 122.856 224.464C122.294 223.435 122 222.282 122 221.11V191.221C122 190.141 121.75 189.076 121.27 188.109C120.79 187.142 120.093 186.299 119.233 185.646C118.372 184.993 117.373 184.548 116.312 184.345C115.252 184.143 114.158 184.189 113.118 184.479L53.7632 201.043C51.683 201.624 49.4967 201.715 47.3754 201.31C45.254 200.905 43.2551 200.015 41.5349 198.709C39.8148 197.403 38.42 195.717 37.4598 193.783C36.4996 191.848 36 189.718 36 187.558V75.782ZM100 101.085C100 100.19 100.24 99.3117 100.696 98.5412C101.151 97.7707 101.805 97.1365 102.589 96.705C103.373 96.2734 104.259 96.0603 105.154 96.0878C106.048 96.1153 106.919 96.3824 107.675 96.8613L153.33 125.776C154.043 126.227 154.629 126.851 155.036 127.59C155.442 128.328 155.655 129.157 155.655 130C155.655 130.843 155.442 131.673 155.036 132.411C154.629 133.15 154.043 133.773 153.33 134.224L107.675 163.139C106.919 163.618 106.048 163.885 105.154 163.913C104.259 163.94 103.373 163.727 102.589 163.296C101.805 162.864 101.151 162.23 100.696 161.459C100.24 160.689 100 159.81 100 158.915V101.085Z"/></svg>';
+function caseDuo(){const P="p/duo/";return `<article class="cs du">
+ <header class="cs-hero">
+  <div class="pills"><span class="pill live">● Beta on TestFlight</span><span class="pill">Independent product · ongoing</span><span class="pill">iOS app · web app · site</span></div>
+  <h1 class="cs-h1">Duoreels</h1>
+  <p class="lead">It takes two. Duoreels puts a creator and their editor on the same frame: notes pinned to the exact second of the video, new versions passed back until it’s right, and payment the moment it’s approved.</p>
+  <div class="meta"><div><span>My role</span>Product design<br>Brand design<br>Built the app with Claude Code</div><div><span>Team</span>Gaby Feng<br>Vicky Sun<br><em style="font-style:normal;color:var(--sub)">An independent duo</em></div><div><span>Timeline</span>Sep 2026 – now</div><div><span>Status</span>Beta on TestFlight<br>App Store next</div></div>
+  <div class="links"><a href="https://duoreels.app" target="_blank" rel="noopener">Visit duoreels.app ↗</a><a class="ghost" href="https://duoreels.app/app/" target="_blank" rel="noopener">Open the web app ↗</a></div>
+ </header>
+ <div class="vid fl"><video src="${P}launch.mp4" poster="${P}poster.webp" autoplay muted loop playsinline data-auto controls aria-label="Duoreels launch video"></video></div>
+
+ <section class="ov sec" id="d-ov" data-id="d-ov">
+  <div class="ov-top"><span>Overview</span><p>Vicky and I built Duoreels as a two-person product team: research, brand, design, the iPhone app, the web app, the site and the launch video. It started from one line we kept hearing from creators: “which part?”</p></div>
+  <div class="cards3">
+   <div class="card" style="--dot:var(--sub)"><h3>Before</h3><p>Notes arrive as texts, voice memos and DMs. “Fix the part around 0:10-ish.” The editor guesses, and round three starts.</p></div>
+   <div class="card" style="--dot:#8E6CFF"><h3>Now</h3><p>Every note sits on its second, with a drawing or a voice memo. The editor ticks them off, and the creator approves in one tap.</p></div>
+   <div class="card" style="--dot:#3DE0A0"><h3>Where it is</h3><p>Live in a TestFlight beta with real accounts, real uploads and notes that sync between both phones. The App Store is next.</p></div>
+  </div>
+ </section>
+
+ <section class="sec" id="d-app" data-id="d-app" style="gap:clamp(56px,7vw,96px)">
+  <div class="app-h"><h2>The product</h2><p>One app, two roles. The same project looks a little different depending on who’s holding the phone.</p></div>
+  <div class="feat"><div class="ft"><span class="n">01 · Creator</span><h3>Point at the exact second</h3><p>Tap the timeline, then type, draw or just talk. The note lands on that frame, so nobody has to ask “which part?”</p></div>
+   <div class="media du-m">${phone(P+"creator-review.webp","Note pinned at 0:03")}${phone(P+"creator-draw.webp","Drawing on the frame")}</div></div>
+  <div class="feat flip"><div class="ft"><span class="n">02 · Editor</span><h3>Every note becomes a to-do</h3><p>The editor sees the notes on the video, replies under each one, fixes them, ticks them off and sends the next version.</p></div>
+   <div class="media du-m">${phone(P+"editor-notes.webp","Notes as a to-do list")}${phone(P+"editor-upload.webp","Upload the next version")}</div></div>
+  <div class="feat"><div class="ft"><span class="n">03 · Both</span><h3>Approve, and the editor gets paid</h3><p>Pay is split 25 / 25 / 50: to start, at the first cut, and when the creator approves. Not quite there? Send it back and go again.</p></div>
+   <div class="media du-m">${phone(P+"creator-approve.webp","Approve the final")}${phone(P+"editor-paid.webp","Paid $37.50")}</div></div>
+  <div class="feat flip"><div class="ft"><span class="n">04</span><h3>Two roles, one app</h3><p>Creators and editors share the same projects. Tap the logo to switch sides; your notes, versions and messages follow you.</p></div>
+   <div class="media du-m">${phone(P+"creator-home.webp","Creator home")}${phone(P+"editor-home.webp","Editor home")}</div></div>
+ </section>
+
+ <section class="sec" id="d-web" data-id="d-web">
+  <div class="blk-h"><div><span class="n">Web app</span><h2>Edit on a big screen</h2></div><p>Editors usually cut on a computer, so the same account opens at duoreels.app/app: notes pinned to the frame, the brief beside the video, ticks that sync back to the phone.</p></div>
+  <div class="vid fl"><img src="${P}editor-web-review.webp" alt="Duoreels web app review screen"></div>
+ </section>
+
+ <section class="sec" id="d-launch" data-id="d-launch">
+  <div class="blk-h"><div><span class="n">Launch</span><h2>duoreels.app</h2></div><p>We bought the domain, built the site and shipped it ourselves. Drag the messy notes around, tap the markers on the timeline, turn the sound on. Below is the live site.</p></div>
+  <div class="webpair">
+   <div class="browser"><div class="bar"><i></i><i></i><i></i><span>duoreels.app</span><a href="https://duoreels.app" target="_blank" rel="noopener">Open ↗</a></div><div class="vp" style="background-image:url(${P}site-hero.webp)"><iframe src="https://duoreels.app/" title="duoreels.app, live" loading="lazy"></iframe></div></div>
+   ${phone(P+"site-phone.webp","duoreels.app on a phone")}
+  </div>
+ </section>
+
+ <section class="sec" id="d-brand" data-id="d-brand" style="gap:0">
+  <div class="blk-h"><div><span class="n">Brand design <span class="pill my">My part</span></span><h2>Two panels, one reel</h2></div><p>The mark is two panels passing a reel between them. A dark room, one violet, and the slanted “blinds” lines that show up across the app, the site and the video.</p></div>
+  <div class="bento">
+   <div class="tile t-dlogo"><small>Logo</small>${DUOMARK}</div>
+   <div class="tile t-dword"><small>Promise</small><b>It takes</b><em>two.</em></div>
+   <div class="tile t-dcol"><small>Color · the dark room</small><div class="sw4">${[["000000","Black"],["8E6CFF","Violet"],["3D8BFF","Blue"],["3DE0A0","Green"]].map(([h,n])=>`<div><i style="background:#${h}"></i>${n}<span>#${h}</span></div>`).join("")}</div></div>
+   <div class="tile t-dtype"><small>Type</small><div class="aa">AA</div><p>Big Shoulders Display, headlines<br>Geist, everything you read<br>Instrument Serif, the italic accent</p></div>
+  </div>
+ </section>
+
+ <section class="sec" id="d-next" data-id="d-next">
+  <div class="blk-h"><div><span class="n">Built with</span><h2>From Figma to TestFlight</h2></div><p>Designed in Figma, prototyped in HTML, then built for real with Claude Code: Expo and React Native for the app, Supabase for accounts and sync, EAS for TestFlight.</p></div>
+  <div class="chips"><span>Figma</span><span>Claude Code</span><span>Expo · React Native</span><span>Supabase</span><span>EAS · TestFlight</span><span>GitHub Pages</span><span>duoreels.app</span></div>
+  <div class="nextup">
+   <div class="card" style="--dot:#8E6CFF"><h3>App Store</h3><p>Out of beta and onto the App Store, so anyone can download it.</p></div>
+   <div class="card" style="--dot:#3D8BFF"><h3>Marketplace</h3><p>Creators without an editor can find one, see their reels and book a package.</p></div>
+   <div class="card" style="--dot:#3DE0A0"><h3>Real payouts</h3><p>The 25 / 25 / 50 split is built. Next, switching real payments on.</p></div>
+  </div>
+ </section>
+
+ <a class="next" href="#case-h24" data-p="case-h24"><div><small>Next project</small><h3>24 Hour Home Care</h3></div><i>→</i></a>
+</article>`}
 function caseH24(){return `<article class="cs">
  <header class="cs-hero">
   <div class="pills"><span class="pill">ArtCenter Sponsored Studio</span><span class="pill">Client: 24 Hour Home Care</span><span class="pill">iOS app</span></div>
@@ -1069,14 +1178,14 @@ function procInit(root){const tl=root.querySelector(".tl[role=tablist]"),tr=root
  paint(0);fitH()}
 function ifix(root){(root||document).querySelectorAll("img").forEach(im=>{const s=im.getAttribute("src")||"";if(!/^p\//.test(s)||im._fx)return;im._fx=1;const fb=()=>{if(im._fb)return;im._fb=1;fetch(s).then(r=>r.blob()).then(b=>{const fr=new FileReader();fr.onload=()=>{im.src=fr.result};fr.readAsDataURL(b)}).catch(()=>{})};im.addEventListener("error",fb);if(im.complete&&!im.naturalWidth)fb()})}
 function go(p){cleanups.forEach(f=>f());cleanups=[];P=p;const app=document.getElementById("app");
- const body={work,play,about,"case-h24":caseH24,"case-kami":caseKami,"case-ath":caseAth}[p]();
+ const body={work,play,about,"case-duo":caseDuo,"case-h24":caseH24,"case-kami":caseKami,"case-ath":caseAth}[p]();
  app.innerHTML=`<div class="sp">${side()}<main class="main">${body}</main></div>`;
  bind(app);mountDemos(app);
  if(p==="work")spy(".fig,.sec[data-id]",[...app.querySelectorAll(".sub a")]);
  vfix(app);ifix(app);autoVids(app);mountTiles(app);procInit(app);aeInit(app);if(CSIDX[p])spy(".cs [data-id]",[...app.querySelectorAll(".cs-index a")]);
  window.scrollTo(0,0);try{history.replaceState(null,"","#"+p);localStorage.setItem("gf-page",p)}catch(e){}}
 let theme="light";try{theme=localStorage.getItem("gf-theme")||"light"}catch(e){}document.documentElement.dataset.theme=theme;
-const ok=["work","play","about","case-h24","case-kami","case-ath"];let start=(location.hash||"").slice(1);
+const ok=["work","play","about","case-duo","case-h24","case-kami","case-ath"];let start=(location.hash||"").slice(1);
 if(!ok.includes(start)){start="work";try{const s=localStorage.getItem("gf-page");if(ok.includes(s))start=s}catch(e){}}
 go(start);
 </script>
