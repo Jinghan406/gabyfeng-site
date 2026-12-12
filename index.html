@@ -654,8 +654,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 @media (max-width:820px){.du .webpair{grid-template-columns:1fr}.du .webpair .phone{width:60%;margin:0 auto}.du .t-dlogo,.du .t-dword,.du .t-dcol,.du .t-dtype{grid-column:1/-1}.du .nextup{grid-template-columns:1fr}.du .posts{grid-template-columns:1fr 1fr}}
 /* ---------- Component System Exploration: live components grouped by look ---------- */
 .cxs{display:grid;gap:14px}
-.cx-band{--bb:#0a0a0b;--bc:#f2f2f2;--bd:#7d7d7d;--card:#141414;background:var(--bb);color:var(--bc);border-radius:18px;padding:clamp(16px,2.2vw,26px)}
-.cx-band.lt{--bb:#e9e7e1;--bc:#111;--bd:#6d6a63}
+.cx-band{--bb:var(--tile);--bc:var(--ink);--bd:var(--sub);--card:#141414;background:var(--bb);transition:background .4s,color .4s;color:var(--bc);border-radius:18px;padding:clamp(16px,2.2vw,26px)}
 .cx-bh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
 .cx-bh h3{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:.85;font-weight:600;letter-spacing:-.05em}
 .cx-bh .cx-meta{font:400 11px/1.6 ui-monospace,"SF Mono",Menlo,monospace;color:var(--bd);text-align:right;letter-spacing:.05em;text-transform:uppercase}
@@ -695,7 +694,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .reel i::after{content:"";border-left:7px solid var(--bg);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
 .reel span{color:var(--sub)}
 .lb-media video.reelv{width:100%;max-height:76vh;border-radius:10px;display:block;background:#000}
-[data-theme="dark"] .cx-band:not(.lt){box-shadow:inset 0 0 0 1px var(--line)}
+
 </style>
 
 <div id="app"></div>
