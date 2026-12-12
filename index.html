@@ -696,10 +696,6 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .lb-media video.reelv{width:100%;max-height:76vh;border-radius:10px;display:block;background:#000}
 
 
-/* light theme: LAVA's small black-and-white pieces flip to black on white; full interfaces stay dark */
-[data-theme="light"] #cx-lava .cx-card:not(.l){background:#fff!important;--capc:#151515!important;--capb:#fff!important}
-[data-theme="light"] #cx-lava .cx-card:not(.l) .cx-vp iframe{filter:invert(1)}
-[data-theme="light"] #cx-lava .cx-card.inv:not(.l) .cx-vp iframe{filter:none}
 
 .cx-w{display:inline-block;white-space:nowrap}.cx-w>i{display:inline-block;font-style:normal;will-change:transform}
 .cx-txt>span{position:relative}
@@ -707,14 +703,15 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .cx-txt.big>span::after{display:none}
 @keyframes cxscan{0%{opacity:0}4%{opacity:.09}20%{opacity:.09}30%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.cx-txt>span::after{animation:none}}
-[data-theme="light"] #cx-signal .cx-card:not(.l):not([data-id="w4-elastic"]){background:#fff!important;--capc:#151515!important;--capb:#fff!important}
-[data-theme="light"] #cx-signal .cx-card:not(.l):not([data-id="w4-elastic"]) .cx-vp iframe{filter:url(#cx-flip)}
 /* Blackout Protocol: justified rows, every piece fills its own tile */
 .bp-row{display:flex;gap:6px;margin-top:6px}
 .bp-t{display:block;padding:0;border:0;border-radius:9px;overflow:hidden;cursor:zoom-in;background:#141414;min-width:0}
 .bp-t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
 .bp-t:hover img{transform:scale(1.02)}
 @media (max-width:640px){.bp-row{gap:4px;margin-top:4px}.bp-t{border-radius:6px}}
+
+/* LAVA and SIGNAL stay on black in both themes; SILK and MARK follow the site theme */
+#cx-lava,#cx-signal{--bb:#0a0a0b;--bc:#f2f2f2;--bd:#7d7d7d}
 </style>
 
 <div id="app"></div>
@@ -773,8 +770,8 @@ const VR={
 const MORE=[{"t":"Cluster & Mass","m":"Progress indicator","img":"https://jinghan406.github.io/advanced-interface/covers/w1-cluster.jpg","p":"w1-cluster"},{"t":"Lock-on & Callout","m":"Badge","img":"https://jinghan406.github.io/advanced-interface/covers/w2-lock-on.jpg","p":"w2-lock-on"},{"t":"Circled & Noted","m":"Badge","img":"https://jinghan406.github.io/advanced-interface/covers/w2-circled-noted.jpg","p":"w2-circled-noted"},{"t":"Ink line","m":"Selector","img":"https://jinghan406.github.io/advanced-interface/covers/w3-ink.jpg","p":"w3-ink"},{"t":"Rally","m":"Selector","img":"https://jinghan406.github.io/advanced-interface/covers/w3-rally.jpg","p":"w3-rally"},{"t":"Elastic","m":"Slider","img":"https://jinghan406.github.io/advanced-interface/covers/w4-elastic.jpg","p":"w4-elastic"},{"t":"Lava","m":"List","img":"https://jinghan406.github.io/advanced-interface/covers/w5-lava.jpg","p":"w5-lava"},{"t":"Telemetry","m":"List","img":"https://jinghan406.github.io/advanced-interface/covers/w5-telemetry.jpg","p":"w5-telemetry"},{"t":"Lava","m":"Menu","img":"https://jinghan406.github.io/advanced-interface/covers/w6-lava.jpg","p":"w6-lava"},{"t":"Hologram","m":"Menu","img":"https://jinghan406.github.io/advanced-interface/covers/w6-hologram.jpg","p":"w6-hologram"},{"t":"Lava","m":"Toolbar","img":"https://jinghan406.github.io/advanced-interface/covers/w7-lava.jpg","p":"w7-lava"},{"t":"Thermal","m":"Toolbar","img":"https://jinghan406.github.io/advanced-interface/covers/w7-thermal.jpg","p":"w7-thermal"},{"t":"Mercury","m":"Button","img":"https://jinghan406.github.io/advanced-interface/covers/w8-mercury.jpg","p":"w8-mercury"},{"t":"Truchet","m":"Button","img":"https://jinghan406.github.io/advanced-interface/covers/w8-truchet.jpg","p":"w8-truchet"}];
 const PLAY=[
  {t:"Geloy Concepcion",m:"Magazine on the photographer & illustrator · InDesign · 6 spreads",pages:[IMG.pg1,IMG.pg2,IMG.pg3,IMG.pg4,IMG.pg5,IMG.pg6],ar:"1546/1001"},
- {t:"Blackout Protocol",m:"Identity for an imagined underground concert · poster, DVD & zine · Photoshop, InDesign",pages:["bp/bp_poster.jpg","bp/bp_jacket.jpg","bp/bp_zine1.jpg","bp/bp_zine23.jpg","bp/bp_zine45.jpg","bp/bp_zine67.jpg","bp/bp_zine8.jpg","bp/bp_insert.jpg","bp/bp_disc.jpg"],ars:[0.75,1.467,0.657,1.313,1.313,1.313,0.657,0.661,1],rows:[[0,1],[2,3,4],[5,6,7,8]],ar:"3/2"},
  {t:"Eve Arnold",m:"Magazine on the photographer · InDesign · 7 spreads",pages:[IMG.pe1,IMG.pe2,IMG.pe3,IMG.pe4,IMG.pe5,IMG.pe6,IMG.pe7],ar:"1600/1036"},
+ {t:"Blackout Protocol",m:"Identity for an imagined underground concert · poster, DVD & zine · Photoshop, InDesign",pages:["bp/bp_poster.jpg","bp/bp_jacket.jpg","bp/bp_zine1.jpg","bp/bp_zine23.jpg","bp/bp_zine45.jpg","bp/bp_zine67.jpg","bp/bp_zine8.jpg","bp/bp_insert.jpg","bp/bp_disc.jpg"],ars:[0.75,1.467,0.657,1.313,1.313,1.313,0.657,0.661,1],rows:[[0,1],[2,3,4],[5,6,7,8]],ar:"3/2"},
  {t:"TypeLA",m:"Poster & merch for an imagined LA type conference",img:IMG.pp_atypi,ar:"4/3",more:[IMG.px_tla_flat,IMG.px_tla_mug,IMG.px_tla_pouch]},
  {t:"Cyberpunk film series",m:"Poster",img:IMG.pp_cyber,ar:"1100/1649",more:[IMG.px_cy_kiosk]},
  {t:"Typeface specimen",m:"Type design",img:IMG.pp_spec,ar:"1/2"},
