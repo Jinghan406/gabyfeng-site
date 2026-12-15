@@ -748,6 +748,11 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .bp-th .bp-t{border-radius:5px}
 @media (max-width:700px){.bp-th{overflow-x:auto;scrollbar-width:none}.bp-th::-webkit-scrollbar{display:none}.bp-th .bp-t{flex:none!important;height:92px;width:auto}}
 .vt-top span{max-width:100%}.pcard{min-width:0;max-width:100%}
+.du-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.du-ch button{display:inline-flex;gap:7px;align-items:baseline;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;transition:background .2s,border-color .2s}
+.du-ch button b{font-weight:500;color:var(--sub);font-size:11px;font-variant-numeric:tabular-nums}
+.du-ch button:hover{background:var(--tile);border-color:var(--sub)}
+@media (max-width:900px){.nextup[style]{grid-template-columns:1fr!important}}
 </style>
 
 <div id="app"></div>
@@ -782,7 +787,7 @@ const EMAIL="jinghan.design@gmail.com";
 const RESUME="https://drive.google.com/file/d/1GbJpCydifzkirsERXsUSoAH7qi489J3-/view?usp=sharing";
 const LINKEDIN="https://www.linkedin.com/in/jinghanfeng";
 const CASES=[
- {id:"duo",name:"Duoreels",desc:"It takes two. A video review app that puts a creator and their editor on the same frame: notes on the exact second, versions passed back until it’s right. Built by a team of two, now in TestFlight beta.",ctx:"Independent product · Team of 2 · In beta",year:"2026",page:"case-duo",vid:"p/duo/launch.mp4",poster:"p/duo/poster.webp"},
+ {id:"duo",name:"Duoreels",desc:"It takes two. A video app that puts a creator and their editor on the same frame: notes on the exact second, versions passed back until it’s right, and payment when it’s approved. iPhone app in TestFlight beta, web app live for editors.",ctx:"AI Product Studio, ArtCenter · Team of 2 · In beta",year:"2026",page:"case-duo",vid:"p/duo/launch2.mp4",poster:"p/duo/poster2.webp"},
  {id:"h24",name:"24 Hour Home Care",desc:"A client project with 24 Hour Home Care. Families caring for someone with a disability can check care hours left, plan the week with CarePilot and change visits without calling the office.",ctx:"ArtCenter Sponsored Studio",year:"2026",img:IMG.c_24h,page:"case-h24",vid:"h_all.mp4",poster:IMG.pf1},
  {id:"kami",name:"Kami",desc:"An AI co-pilot for product designers. Research, wireframes, hi‑fi screens and restyling happen in one conversation on one canvas, instead of across 16 different tools.",ctx:"AI product · Team of 3",year:"2025",img:IMG.c_kami,page:"case-kami",vid:VID.research},
  {id:"ath",name:"Aether",desc:"AR rehab games for stroke patients in hospital rehab rooms. Reaching, gripping and stepping become short missions, with a score and progress staff can review after each session.",ctx:"AR · Healthcare",year:"2024",img:"p/ath/cover.webp",page:"case-ath",vid:"p/ath/Aether_VR_v3_figma_layout.mp4",poster:"p/ath/ath_vr2_poster.webp"}
@@ -836,7 +841,7 @@ const vclip=(src,pos,alt)=>`<div class="shot"><video class="clip" src="${src}" p
 const pimg=(src,cap,w)=>`<figure class="pfig ${w?"w":""}"><button type="button" data-zoom="${cap}"><img src="${src}" alt="${cap}"></button><figcaption>${cap}</figcaption></figure>`;
 const phone=(src,alt)=>`<div class="phone"><img src="${src}" alt="${alt}"></div>`;
 
-const CSIDX={"case-duo":{t:"Duoreels",m:"Independent product · in beta · 2026",idx:[["d-ov","Overview"],["d-app","The product"],["d-web","Web app"],["d-launch","Launch"],["d-brand","Brand"],["d-next","Built with"]]},
+const CSIDX={"case-duo":{t:"Duoreels",m:"Independent product · in beta · 2026",idx:[["d-ov","Overview"],["d-flow","Walkthrough"],["d-app","The product"],["d-web","Web app"],["d-launch","Launch"],["d-brand","Brand"],["d-next","Built with"]]},
  "case-h24":{t:"24 Hour Home Care",m:"ArtCenter Sponsored Studio · 2026",idx:[["c-ov","Overview"],["c-app","The app"],["c-mine","My part"],["c-brand","Brand"],["c-proc","Process"],["c-fb","Feedback"]]},
  "case-ath":{t:"Aether",m:"AR stroke rehab · 2024",idx:[["a-ov","Overview"],["a-res","Research"],["a-app","The product"],["a-proc","Process"],["a-learn","Next steps"]]},
  "case-kami":{t:"Kami",m:"AI design co-pilot · 2025",idx:[["k-ov","Overview"],["k-app","The product"],["k-res","Research"],["k-proc","Process"],["k-learn","Learnings"]]}};
@@ -875,44 +880,53 @@ function about(){return `<section class="ab-top">
   <dt>Education</dt><dd><div>B.S. Interaction Design, ArtCenter College of Design · GPA 3.64<span>2023–26</span></div></dd>
   <dt>Tools</dt><dd>${TOOLS}</dd><dt>Languages</dt><dd>English (professional), Mandarin (native)</dd></dl>`}
 const DUOMARK='<svg viewBox="30 24 190 210"><path fill="currentColor" fill-rule="evenodd" d="M36 75.782C36 73.4648 36.6709 71.1971 37.9316 69.2529C39.1924 67.3087 40.9891 65.7711 43.1047 64.8259L120.144 30.4039C121.21 29.9276 122.378 29.7255 123.542 29.816C124.706 29.9064 125.829 30.2865 126.809 30.9217C127.788 31.5569 128.593 32.427 129.151 33.4528C129.708 34.4786 130 35.6275 130 36.7949V72.4825C130 73.4437 130.198 74.3947 130.582 75.2761C130.965 76.1575 131.526 76.9505 132.23 77.6055C132.933 78.2606 133.764 78.7637 134.671 79.0836C135.577 79.4034 136.54 79.5332 137.499 79.4647L199.003 75.0715C200.92 74.9346 202.846 75.194 204.659 75.8338C206.471 76.4735 208.133 77.4798 209.54 78.7899C210.947 80.1 212.069 81.6859 212.837 83.4487C213.604 85.2115 214 87.1134 214 89.036V182.287C214 184.588 213.339 186.84 212.095 188.776C210.851 190.711 209.076 192.248 206.984 193.203L131.907 227.478C130.841 227.964 129.669 228.176 128.5 228.092C127.331 228.008 126.201 227.632 125.215 226.998C124.229 226.364 123.418 225.493 122.856 224.464C122.294 223.435 122 222.282 122 221.11V191.221C122 190.141 121.75 189.076 121.27 188.109C120.79 187.142 120.093 186.299 119.233 185.646C118.372 184.993 117.373 184.548 116.312 184.345C115.252 184.143 114.158 184.189 113.118 184.479L53.7632 201.043C51.683 201.624 49.4967 201.715 47.3754 201.31C45.254 200.905 43.2551 200.015 41.5349 198.709C39.8148 197.403 38.42 195.717 37.4598 193.783C36.4996 191.848 36 189.718 36 187.558V75.782ZM100 101.085C100 100.19 100.24 99.3117 100.696 98.5412C101.151 97.7707 101.805 97.1365 102.589 96.705C103.373 96.2734 104.259 96.0603 105.154 96.0878C106.048 96.1153 106.919 96.3824 107.675 96.8613L153.33 125.776C154.043 126.227 154.629 126.851 155.036 127.59C155.442 128.328 155.655 129.157 155.655 130C155.655 130.843 155.442 131.673 155.036 132.411C154.629 133.15 154.043 133.773 153.33 134.224L107.675 163.139C106.919 163.618 106.048 163.885 105.154 163.913C104.259 163.94 103.373 163.727 102.589 163.296C101.805 162.864 101.151 162.23 100.696 161.459C100.24 160.689 100 159.81 100 158.915V101.085Z"/></svg>';
+function duGo(t){const v=document.getElementById("duWalk");if(!v)return;const go=()=>{try{v.currentTime=t}catch(e){}const p=v.play();if(p)p.catch(()=>{})};if(v.readyState>=1)go();else{v.preload="auto";v.addEventListener("loadedmetadata",go,{once:true});v.load()}v.scrollIntoView({behavior:"smooth",block:"center"})}
 function caseDuo(){const P="p/duo/";return `<article class="cs du">
  <header class="cs-hero">
-  <div class="pills"><span class="pill live">● Beta on TestFlight</span><span class="pill">Independent product · ongoing</span><span class="pill">iOS app · web app · site</span></div>
+  <div class="pills"><span class="pill live">● Beta on TestFlight</span><span class="pill">AI Product Studio, ArtCenter</span><span class="pill">iOS app · web app · site</span></div>
   <h1 class="cs-h1">Duoreels</h1>
-  <p class="lead">It takes two. Duoreels puts a creator and their editor on the same frame: notes pinned to the exact second of the video, new versions passed back until it’s right, and payment the moment it’s approved.</p>
-  <div class="meta"><div><span>My role</span>Product design<br>Brand design<br>Built the app with Claude Code</div><div><span>Team</span>Gaby Feng<br>Vicky Sun<br><em style="font-style:normal;color:var(--sub)">An independent duo</em></div><div><span>Timeline</span>Sep 2026 – now</div><div><span>Status</span>Beta on TestFlight<br>App Store next</div></div>
+  <p class="lead">It takes two. Duoreels puts a creator and their editor on the same frame: find an editor in the Marketplace, pin notes to the exact second of the video, pass new versions back until it’s right, and pay when it’s approved.</p>
+  <div class="meta"><div><span>My role</span>Product design<br>Brand design<br>Built the app with Claude Code</div><div><span>Team</span>Gaby Feng<br>Vicky Sun</div><div><span>Timeline</span>Sep 2026 – now</div><div><span>Status</span>iPhone app on TestFlight<br>Web app live<br>App Store after the beta</div></div>
   <div class="links"><a href="https://duoreels.app" target="_blank" rel="noopener">Visit duoreels.app ↗</a><a class="ghost" href="https://duoreels.app/app/" target="_blank" rel="noopener">Open the web app ↗</a></div>
  </header>
- <div class="vid fl"><video src="${P}launch.mp4" poster="${P}poster.webp" autoplay muted loop playsinline data-auto controls aria-label="Duoreels launch video"></video></div>
+ <div class="vid fl"><video src="${P}launch2.mp4" poster="${P}poster2.webp" autoplay muted loop playsinline data-auto controls aria-label="Duoreels launch video, 45 seconds"></video></div>
 
  <section class="ov sec" id="d-ov" data-id="d-ov">
-  <div class="ov-top"><span>Overview</span><p>Vicky and I built Duoreels as a two-person product team: research, brand, design, the iPhone app, the web app, the site and the launch video. It started from one line we kept hearing from creators: “which part?”</p></div>
+  <div class="ov-top"><span>Overview</span><p>Vicky and I built Duoreels as a two-person team in ArtCenter’s AI Product Studio: research, brand, design, the iPhone app, the web app, the site and the videos. It started from one line we kept hearing from creators: “which part?”</p></div>
   <div class="cards3">
    <div class="card" style="--dot:var(--sub)"><h3>Before</h3><p>Notes arrive as texts, voice memos and DMs. “Fix the part around 0:10-ish.” The editor guesses, and round three starts.</p></div>
    <div class="card" style="--dot:#8E6CFF"><h3>Now</h3><p>Every note sits on its second, with a drawing or a voice memo. The editor ticks them off, and the creator approves in one tap.</p></div>
-   <div class="card" style="--dot:#3DE0A0"><h3>Where it is</h3><p>Live in a TestFlight beta with real accounts, real uploads and notes that sync between both phones. The App Store is next.</p></div>
+   <div class="card" style="--dot:#3DE0A0"><h3>Where it is</h3><p>The iPhone app is in a TestFlight beta with real accounts, uploads and notes that sync between phones. Editors can also work in the web app. The App Store comes after the beta.</p></div>
   </div>
+ </section>
+
+ <section class="sec" id="d-flow" data-id="d-flow">
+  <div class="blk-h"><div><span class="n">Walkthrough · 5:35</span><h2>One project, start to finish</h2></div><p>A real run through the app on two phones. Vicky is the creator, I’m the editor: she finds me in the Marketplace, we agree on a price, and the video goes from first cut to posted. Jump to any step below.</p></div>
+  <div class="vid fl"><video id="duWalk" src="${P}walk.mp4" poster="${P}walk-poster.webp" controls preload="none" playsinline aria-label="Duoreels full workflow walkthrough"></video></div>
+  <div class="du-ch"><button type="button" onclick="duGo(2)"><b>01</b>Editor sets up</button><button type="button" onclick="duGo(27)"><b>02</b>Find an editor</button><button type="button" onclick="duGo(37)"><b>03</b>Agree on terms</button><button type="button" onclick="duGo(42)"><b>04</b>Start a project</button><button type="button" onclick="duGo(92)"><b>05</b>Accept and cut v1</button><button type="button" onclick="duGo(127)"><b>06</b>Review with notes</button><button type="button" onclick="duGo(212)"><b>07</b>Reply and send v2</button><button type="button" onclick="duGo(247)"><b>08</b>Approve and post</button><button type="button" onclick="duGo(302)"><b>09</b>Wrap up</button><button type="button" onclick="duGo(322)"><b>+</b>On desktop</button></div>
  </section>
 
  <section class="sec" id="d-app" data-id="d-app" style="gap:clamp(56px,7vw,96px)">
   <div class="app-h"><h2>The product</h2><p>One app, two roles. The same project looks a little different depending on who’s holding the phone.</p></div>
-  <div class="feat"><div class="ft"><span class="n">01 · Creator</span><h3>Point at the exact second</h3><p>Tap the timeline, then type, draw or just talk. The note lands on that frame, so nobody has to ask “which part?”</p></div>
+  <div class="feat"><div class="ft"><span class="n">01 · Marketplace</span><h3>Find an editor</h3><p>Editors set up a page with their reels, a reply time and a few packages. Creators browse the Marketplace, open a page and message before they start a project.</p></div>
+   <div class="media du-m">${phone(P+"market.webp","Marketplace, browsing editors")}${phone(P+"editor-page.webp","An editor setting up her page")}</div></div>
+  <div class="feat flip"><div class="ft"><span class="n">02 · Creator</span><h3>Point at the exact second</h3><p>Tap the timeline, then type, draw or just talk, or select a range. The note lands on that frame, so nobody has to ask “which part?”</p></div>
    <div class="media du-m">${phone(P+"creator-review.webp","Note pinned at 0:03")}${phone(P+"creator-draw.webp","Drawing on the frame")}</div></div>
-  <div class="feat flip"><div class="ft"><span class="n">02 · Editor</span><h3>Every note becomes a to-do</h3><p>The editor sees the notes on the video, replies under each one, fixes them, ticks them off and sends the next version.</p></div>
+  <div class="feat"><div class="ft"><span class="n">03 · Editor</span><h3>Every note becomes a to-do</h3><p>The editor sees the notes on the video, replies under each one, fixes them, ticks them off and sends the next version.</p></div>
    <div class="media du-m">${phone(P+"editor-notes.webp","Notes as a to-do list")}${phone(P+"editor-upload.webp","Upload the next version")}</div></div>
-  <div class="feat"><div class="ft"><span class="n">03 · Both</span><h3>Approve, and the editor gets paid</h3><p>Pay is split 25 / 25 / 50: to start, at the first cut, and when the creator approves. Not quite there? Send it back and go again.</p></div>
+  <div class="feat flip"><div class="ft"><span class="n">04 · Both</span><h3>Approve, and the editor gets paid</h3><p>The creator can flip between v1 and v2 or watch them side by side, then approve and post. Pay is split 25 / 25 / 50: to start, at the first cut, and when the creator approves.</p></div>
    <div class="media du-m">${phone(P+"creator-approve.webp","Approve the final")}${phone(P+"editor-paid.webp","Paid $37.50")}</div></div>
-  <div class="feat flip"><div class="ft"><span class="n">04</span><h3>Two roles, one app</h3><p>Creators and editors share the same projects. Tap the logo to switch sides; your notes, versions and messages follow you.</p></div>
+  <div class="feat"><div class="ft"><span class="n">05</span><h3>Two roles, one app</h3><p>Creators and editors share the same projects. Tap the logo to switch sides; your notes, versions and messages follow you.</p></div>
    <div class="media du-m">${phone(P+"creator-home.webp","Creator home")}${phone(P+"editor-home.webp","Editor home")}</div></div>
  </section>
 
  <section class="sec" id="d-web" data-id="d-web">
-  <div class="blk-h"><div><span class="n">Web app</span><h2>Edit on a big screen</h2></div><p>Editors usually cut on a computer, so the same account opens at duoreels.app/app: notes pinned to the frame, the brief beside the video, ticks that sync back to the phone.</p></div>
+  <div class="blk-h"><div><span class="n">Web app</span><h2>Edit on a big screen</h2></div><p>Editors usually cut on a computer, so the same account opens at duoreels.app/app in Chrome, Safari or Edge, nothing to install: notes pinned to the frame, the brief and files beside the video, ticks that sync back to the phone.</p></div>
   <div class="vid fl"><img src="${P}editor-web-review.webp" alt="Duoreels web app review screen"></div>
  </section>
 
  <section class="sec" id="d-launch" data-id="d-launch">
-  <div class="blk-h"><div><span class="n">Launch</span><h2>duoreels.app</h2></div><p>We bought the domain, built the site and shipped it ourselves. Drag the messy notes around, tap the markers on the timeline, turn the sound on. Below is the live site.</p></div>
+  <div class="blk-h"><div><span class="n">Launch</span><h2>duoreels.app</h2></div><p>We bought the domain, built the site and shipped it ourselves, with a 45-second launch video, the iPhone beta link and the web app one tap away. Drag the messy notes around and tap the markers on the timeline. Below is the live site.</p></div>
   <div class="webpair">
    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>duoreels.app</span><a href="https://duoreels.app" target="_blank" rel="noopener">Open ↗</a></div><div class="vp" style="background-image:url(${P}site-hero.webp)"><iframe src="https://duoreels.app/" title="duoreels.app, live" loading="lazy"></iframe></div></div>
    ${phone(P+"site-phone.webp","duoreels.app on a phone")}
@@ -932,9 +946,8 @@ function caseDuo(){const P="p/duo/";return `<article class="cs du">
  <section class="sec" id="d-next" data-id="d-next">
   <div class="blk-h"><div><span class="n">Built with</span><h2>From Figma to TestFlight</h2></div><p>Designed in Figma, prototyped in HTML, then built for real with Claude Code: Expo and React Native for the app, Supabase for accounts and sync, EAS for TestFlight.</p></div>
   <div class="chips"><span>Figma</span><span>Claude Code</span><span>Expo · React Native</span><span>Supabase</span><span>EAS · TestFlight</span><span>GitHub Pages</span><span>duoreels.app</span></div>
-  <div class="nextup">
-   <div class="card" style="--dot:#8E6CFF"><h3>App Store</h3><p>Out of beta and onto the App Store, so anyone can download it.</p></div>
-   <div class="card" style="--dot:#3D8BFF"><h3>Marketplace</h3><p>Creators without an editor can find one, see their reels and book a package.</p></div>
+  <div class="nextup" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div class="card" style="--dot:#8E6CFF"><h3>App Store</h3><p>Out of beta and onto the App Store. Projects from the beta come with you.</p></div>
    <div class="card" style="--dot:#3DE0A0"><h3>Real payouts</h3><p>The 25 / 25 / 50 split is built. Next, switching real payments on.</p></div>
   </div>
  </section>
