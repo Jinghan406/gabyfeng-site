@@ -833,7 +833,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .dr-duo .dr-phone{width:clamp(170px,17vw,240px)}
 .dr-phone.gv{box-shadow:0 0 120px rgba(142,108,255,.45),0 30px 80px rgba(0,0,0,.35)}
 .dr-phone.gb{box-shadow:0 0 120px rgba(61,139,255,.45),0 30px 80px rgba(0,0,0,.35)}
-.dr-role .r{font:900 clamp(38px,4.2vw,68px)/.9 var(--dis);text-transform:uppercase;overflow-wrap:anywhere}
+.dr-role .r{font:900 clamp(38px,4.2vw,68px)/.9 var(--dis);text-transform:uppercase}
 .dr-role .r.v{color:var(--drv)}.dr-role .r.b{color:var(--drb)}
 .dr-role .n{color:var(--dgr);font-size:clamp(15px,1.4vw,18px);margin:8px 0 6px}
 .dr-role.rr{text-align:right}
@@ -870,6 +870,48 @@ h1,h2,h3,p{margin:0;font-weight:400}
  .dr-flow{grid-template-columns:1fr 1fr;gap:24px}
  .dr-bar{flex-direction:column}.dr-bar div{width:100%!important;height:72px}.dr-bar b{font-size:40px}.dr-bar>div.grow{animation:none}
 }
+/* Dec 15 (d): no frames, one-line headline, beta card follows the theme, responsive */
+.dr-stage{border:0!important}
+.dr-phone{border:0}
+.dr-panel{container-type:inline-size}
+.dr-bigq.sm{white-space:nowrap;font-size:min(60px,11.6cqw)}
+.dr-bigq{font-size:min(84px,17cqw)}
+.du-beta{background:#fff;color:#111114;box-shadow:inset 0 0 0 1px var(--line)}
+.du-beta::before{background:repeating-linear-gradient(115deg,rgba(142,108,255,.28) 0 20px,transparent 20px 64px)}
+.du-beta h3{color:#111114}
+.du-beta p{color:#56565e}
+.du-beta .links a.ghost{background:#f1f0f5;color:#111114}
+.du-beta .db-qr{box-shadow:0 0 0 1px #e5e3ec,0 10px 30px rgba(60,30,140,.12)}
+:root[data-theme="dark"] .du-beta{background:#000;color:#fff;box-shadow:none}
+:root[data-theme="dark"] .du-beta::before{background:repeating-linear-gradient(115deg,rgba(142,108,255,.55) 0 20px,transparent 20px 64px)}
+:root[data-theme="dark"] .du-beta h3{color:#fff}
+:root[data-theme="dark"] .du-beta p{color:#B0B0B8}
+:root[data-theme="dark"] .du-beta .links a.ghost{background:#1c1c20;color:#fff}
+:root[data-theme="dark"] .du-beta .db-qr{box-shadow:0 0 0 6px rgba(142,108,255,.35)}
+@media (max-width:1100px){.du-beta{flex-direction:row!important;align-items:center!important}.du-beta::before{inset:0 0 0 55%!important}.du-beta .qr{width:112px}.du-beta h3{font-size:clamp(26px,4vw,34px)}}
+@media (max-width:700px){.du-beta{padding:22px 20px 24px}.du-beta .db-qr{display:none}.du-beta::before{inset:0 0 0 40%!important;opacity:.6}.du-beta .links{gap:8px}.du-beta .links a{height:38px;padding:0 15px;font-size:13.5px}}
+.dr-bigq.sm{font-size:min(60px,10.6cqw)}
+.dr-flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){
+ .dr-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;align-items:start}
+ .dr-role.l{order:1}.dr-role.rr{order:2;text-align:left}.dr-duo .p1{order:3}.dr-duo .p2{order:4;transform:none}
+ .dr-duo .dr-phone{width:100%;max-width:230px;justify-self:center}
+ .dr-role .r{font-size:clamp(30px,7.4vw,56px)}
+ .dr-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ .dr-step .dr-phone{max-width:230px}
+}
+@media (max-width:700px){
+ .dr-panel{min-height:0}
+ .dr-bigq{position:static;margin-top:22px;font-size:min(56px,15cqw)}
+ .dr-bigq.sm{margin-top:56px;font-size:min(44px,10.6cqw)}
+ .dr-tl{margin-top:110px}
+ .drx .dr-h{font-size:clamp(38px,11vw,52px)}
+ .dr-role .n{font-size:14px}
+ .dr-step .who{font-size:24px}.dr-step p{font-size:13.5px}
+ .dr-stage{padding:36px 18px;border-radius:20px}
+}
+/* phones: true-to-iPhone corner (about 13% of the width) with a thin bezel, so the UI sits inside the curve */
+.dr-phone{box-sizing:border-box;padding:3.2%;background:#000;border-radius:13% / 6%!important;object-fit:cover}
 </style>
 
 <div id="app"></div>
@@ -1046,7 +1088,7 @@ function caseDuo(){const P="p/duo/";return `<article class="cs du">
   <div class="meta"><div><span>My role</span>Product design<br>Brand design<br>Built the app with Claude Code</div><div><span>Team</span>Gaby Feng<br>Vicky Sun</div><div><span>Timeline</span>Sep 2026 – now</div><div><span>Status</span>iPhone app on TestFlight<br>Web app live<br>App Store after the beta</div></div>
   <div class="links"><a href="https://duoreels.app" target="_blank" rel="noopener">Visit duoreels.app ↗</a></div>
  </header>
- <div class="du-beta"><div class="db-t"><span class="db-k">Beta is open</span><h3>Try Duoreels on your iPhone</h3><p>Scan with your phone camera to get the app from TestFlight. Editors can also work at duoreels.app/app.</p><div class="links"><a href="https://duoreels.app/#download" target="_blank" rel="noopener">Get the beta ↗</a><a class="ghost" href="https://duoreels.app/app/" target="_blank" rel="noopener">Open the web app ↗</a></div></div><div class="db-qr"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h4m3 0h5m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m6 0h1m1 0h1m1 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m1 0h2m-18 1h3m1 0h2m6 0h1m2 0h4m6 0h2m-28 1h4m3 0h4m1 0h1m2 0h1m2 0h7m3 0h1m-29 1h1m1 0h1m3 0h1m3 0h3m1 0h3m3 0h1m1 0h1m1 0h4m-28 1h1m1 0h1m5 0h3m3 0h3m3 0h1m7 0h1m-29 1h2m2 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h4m-27 1h1m4 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-28 1h1m1 0h4m4 0h1m1 0h1m5 0h1m1 0h5m1 0h2m-24 1h1m1 0h1m4 0h2m1 0h1m4 0h2m2 0h2m1 0h2m-29 1h1m3 0h3m1 0h1m5 0h2m2 0h1m1 0h2m1 0h3m1 0h2m-27 1h1m6 0h2m1 0h3m5 0h1m4 0h1m-26 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1m1 0h2m-22 1h1m2 0h1m2 0h1m2 0h1m2 0h6m1 0h2m1 0h3m1 0h1m-28 1h1m1 0h1m2 0h5m1 0h1m2 0h1m1 0h8m1 0h2m-20 1h1m2 0h3m2 0h1m1 0h1m1 0h1m3 0h2m1 0h2m-29 1h7m3 0h2m1 0h2m2 0h4m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h1m1 0h3m1 0h1m5 0h1m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m3 0h2m1 0h1m4 0h1m1 0h8m-28 1h1m1 0h3m1 0h1m1 0h1m1 0h5m2 0h1m1 0h1m4 0h1m1 0h2m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m-29 1h1m5 0h1m1 0h2m4 0h2m3 0h2m1 0h1m1 0h1m2 0h1m-28 1h7m2 0h1m1 0h2m1 0h1m3 0h6m3 0h1"/></svg><small>Scan on iPhone</small></div></div>
+ <div class="du-beta"><div class="db-t"><span class="db-k">Beta is open</span><h3>Try Duoreels on your iPhone</h3><p>The iPhone app is open for testing on TestFlight. Editors can also work on a computer at duoreels.app/app.</p><div class="links"><a href="https://testflight.apple.com/join/TxnSZpbn" target="_blank" rel="noopener">Join the iPhone beta ↗</a><a class="ghost" href="https://duoreels.app/app/" target="_blank" rel="noopener">Open the web app ↗</a></div></div><div class="db-qr"><svg class="qr" role="img" aria-label="QR code for the Duoreels TestFlight beta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h1m3 0h3m1 0h3m2 0h7m-29 1h1m5 0h1m1 0h1m2 0h2m1 0h2m1 0h3m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m3 0h1m1 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h11m-20 1h1m1 0h1m1 0h1m1 0h1m3 0h1m6 0h2m5 0h1m2 0h1m-28 1h1m1 0h2m4 0h1m2 0h2m1 0h3m3 0h3m2 0h1m2 0h1m-29 1h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m3 0h2m1 0h1m1 0h3m-27 1h1m6 0h3m1 0h1m2 0h2m1 0h1m1 0h2m4 0h1m-27 1h4m1 0h3m1 0h1m2 0h1m1 0h3m2 0h4m1 0h1m1 0h2m-27 1h1m1 0h2m2 0h1m3 0h3m2 0h1m2 0h3m2 0h1m2 0h1m-28 1h2m1 0h3m4 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m-25 1h1m3 0h1m1 0h1m2 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m-25 1h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h5m1 0h1m1 0h2m-24 1h1m2 0h1m3 0h2m2 0h1m4 0h2m2 0h2m1 0h1m-29 1h1m2 0h1m1 0h3m5 0h2m2 0h1m2 0h1m2 0h2m2 0h2m-28 1h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h4m4 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h3m2 0h5m-17 1h2m1 0h2m3 0h1m3 0h1m3 0h1m1 0h3m-29 1h7m2 0h1m3 0h1m5 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h5m2 0h3m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h5m1 0h5m-25 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m3 0h2m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h2m5 0h3m2 0h1m-29 1h1m5 0h1m4 0h1m5 0h4m2 0h1m3 0h1m-28 1h7m1 0h2m1 0h1m3 0h3m1 0h3m1 0h3m1 0h2"/></svg><small>Scan with your iPhone camera</small></div></div>
  <div class="vid fl"><video src="${P}launch2.mp4" poster="${P}poster2.webp" autoplay muted loop playsinline data-auto controls aria-label="Duoreels launch video, 45 seconds"></video></div>
 
  <section class="ov sec" id="d-ov" data-id="d-ov">
