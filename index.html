@@ -912,6 +912,18 @@ h1,h2,h3,p{margin:0;font-weight:400}
 }
 /* phones: true-to-iPhone corner (about 13% of the width) with a thin bezel, so the UI sits inside the curve */
 .dr-phone{box-sizing:border-box;padding:3.2%;background:#000;border-radius:13% / 6%!important;object-fit:cover}
+/* Duoreels: violet + blue glow behind the grey areas */
+.du{--glv:rgba(142,108,255,.32);--glb:rgba(61,139,255,.28)}
+:root[data-theme="dark"] .du{--glv:rgba(142,108,255,.34);--glb:rgba(61,139,255,.3)}
+.du .nextup .card,.du .t-dcol,.du .t-dtype,.du .next{position:relative;overflow:hidden;isolation:isolate}
+.du .nextup .card{background:radial-gradient(90% 130% at 0% 0%,var(--glv),transparent 60%),radial-gradient(90% 130% at 100% 100%,var(--glb),transparent 60%),var(--tile)}
+.du .nextup .card:nth-child(2){background:radial-gradient(90% 130% at 100% 0%,var(--glb),transparent 60%),radial-gradient(90% 130% at 0% 100%,var(--glv),transparent 60%),var(--tile)}
+.du .t-dcol{background:radial-gradient(70% 120% at 100% 0%,var(--glv),transparent 60%),radial-gradient(60% 110% at 0% 100%,var(--glb),transparent 60%),var(--tile)}
+.du .t-dtype{background:radial-gradient(80% 120% at 0% 0%,var(--glb),transparent 60%),radial-gradient(80% 120% at 100% 100%,var(--glv),transparent 60%),var(--tile)}
+.du .next{background:radial-gradient(45% 170% at 0% 110%,var(--glv),transparent 70%),radial-gradient(40% 160% at 100% -10%,var(--glb),transparent 70%),var(--tile)}
+.du .next::before{content:"";position:absolute;z-index:-1;right:7%;top:50%;width:min(320px,40%);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:conic-gradient(from 200deg,#8E6CFF,#3D8BFF,#8E6CFF);filter:blur(60px);opacity:.35;transition:opacity .4s}
+.du .next:hover::before{opacity:.55}
+.du .chips span{border-color:color-mix(in srgb,#8E6CFF 45%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,#8E6CFF 8%,transparent),color-mix(in srgb,#3D8BFF 8%,transparent))}
 </style>
 
 <div id="app"></div>
