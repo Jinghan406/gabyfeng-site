@@ -487,6 +487,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .t-bear svg{width:auto!important;height:min(78%,230px)!important;max-width:70%}
 .vid.fl{background:#EEF4FB;aspect-ratio:16/9}
 .kvc video[src*="h_all"],.kvc video[src*="h_promo"]{background:#EEF4FB}
+.cover.kvc:has(video[src*="h_promo"]){aspect-ratio:16/9}
 .vid.fl>video{width:100%;height:100%;object-fit:cover;display:block}
 .mine .vid.fl{border-radius:20px}
 .ab-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
@@ -970,7 +971,7 @@ const EMAIL="jinghan.design@gmail.com";
 const RESUME="https://drive.google.com/file/d/1GbJpCydifzkirsERXsUSoAH7qi489J3-/view?usp=sharing";
 const LINKEDIN="https://www.linkedin.com/in/jinghanfeng";
 const CASES=[
- {id:"duo",name:"Duoreels",desc:"It takes two. A video app that puts a creator and their editor on the same frame: notes on the exact second, versions passed back until it’s right, and payment when it’s approved. iPhone app in TestFlight beta, web app live for editors.",ctx:"AI Product Studio, ArtCenter · Team of 2 · In beta",year:"2026",page:"case-duo",vid:"p/duo/launch2.mp4",poster:"p/duo/poster2.webp"},
+ {id:"duo",name:"Duoreels",desc:"It takes two. A video app that puts a creator and their editor on the same frame: notes on the exact second, versions passed back until it’s right, and payment when it’s approved. iPhone app in TestFlight beta, web app live for editors.",ctx:"AI Product Studio, ArtCenter · Team of 2 · In beta",year:"2026",page:"case-duo",vid:"p/duo/launch2.mp4",poster:"p/duo/poster2.webp",vidLt:"p/duo/launch2-light.mp4",posterLt:"p/duo/poster2-light.webp"},
  {id:"h24",name:"24 Hour Home Care",desc:"A client project with 24 Hour Home Care. Families caring for someone with a disability can check care hours left, plan the week with CarePilot and change visits without calling the office.",ctx:"ArtCenter Sponsored Studio",year:"2026",img:IMG.c_24h,page:"case-h24",vid:"h_promo.mp4",poster:"h_promo_poster.jpg"},
  {id:"kami",name:"Kami",desc:"An AI co-pilot for product designers. Research, wireframes, hi‑fi screens and restyling happen in one conversation on one canvas, instead of across 16 different tools.",ctx:"AI product · Team of 3",year:"2025",img:IMG.c_kami,page:"case-kami",vid:VID.research},
  {id:"ath",name:"Aether",desc:"AR rehab games for stroke patients in hospital rehab rooms. Reaching, gripping and stepping become short missions, with a score and progress staff can review after each session.",ctx:"AR · Healthcare",year:"2024",img:"p/ath/cover.webp",page:"case-ath",vid:"p/ath/Aether_VR_v3_figma_layout.mp4",poster:"p/ath/ath_vr2_poster.webp"}
@@ -1015,7 +1016,8 @@ const RES_A=`<a href="${RESUME}" target="_blank" rel="noopener">Resume ↗</a>`;
 const LI_A=`<a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>`;
 let P="work";
 
-const cover=w=>w.vid?`<div class="cover kvc"><video src="${w.vid}" poster="${w.poster||IMG.k_home}" autoplay muted loop playsinline data-auto aria-label="${w.name} walkthrough"></video></div>`:w.soon?`<div class="ph">New project<small>coming soon</small></div>`:w.img?`<div class="cover"><img src="${w.img}" alt="${w.name}"></div>`:`<div class="cover kami"><b>Kami</b><small>video</small></div>`;
+const cvDk=()=>document.documentElement.dataset.theme==="dark";
+const cover=w=>w.vid?`<div class="cover kvc"><video src="${w.vidLt&&!cvDk()?w.vidLt:w.vid}" poster="${w.posterLt&&!cvDk()?w.posterLt:(w.poster||IMG.k_home)}"${w.vidLt?` data-dk="${w.vid}" data-lt="${w.vidLt}" data-pdk="${w.poster}" data-plt="${w.posterLt}"`:""} autoplay muted loop playsinline data-auto aria-label="${w.name} walkthrough"></video></div>`:w.soon?`<div class="ph">New project<small>coming soon</small></div>`:w.img?`<div class="cover"><img src="${w.img}" alt="${w.name}"></div>`:`<div class="cover kami"><b>Kami</b><small>video</small></div>`;
 const media=it=>it.ph?`<div class="ph fill">+ ${it.t}</div>`:it.d?`<div class="demo fill" data-demo="${it.d}"></div>`:`<div class="cover fill"><img src="${it.img}" alt="${it.t}"></div>`;
 const mediaNat=it=>it.ph?`<div class="ph" style="aspect-ratio:4/3">+ ${it.t}</div>`:`<img src="${it.img}" alt="${it.t}">`;
 const openAttr=(arr,i,k)=>arr[i].ph?"":`class="t openable" data-open="${k}:${i}" tabindex="0" role="button" aria-label="Open ${arr[i].t}"`;
