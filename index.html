@@ -486,7 +486,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .zhint{font-size:12px;color:var(--sub);margin-left:10px}
 .t-bear svg{width:auto!important;height:min(78%,230px)!important;max-width:70%}
 .vid.fl{background:#EEF4FB;aspect-ratio:16/9}
-.kvc video[src*="h_all"]{background:#EEF4FB}
+.kvc video[src*="h_all"],.kvc video[src*="h_promo"]{background:#EEF4FB}
 .vid.fl>video{width:100%;height:100%;object-fit:cover;display:block}
 .mine .vid.fl{border-radius:20px}
 .ab-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
@@ -924,6 +924,18 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .du .next::before{content:"";position:absolute;z-index:-1;right:7%;top:50%;width:min(320px,40%);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:conic-gradient(from 200deg,#8E6CFF,#3D8BFF,#8E6CFF);filter:blur(60px);opacity:.35;transition:opacity .4s}
 .du .next:hover::before{opacity:.55}
 .du .chips span{border-color:color-mix(in srgb,#8E6CFF 45%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,#8E6CFF 8%,transparent),color-mix(in srgb,#3D8BFF 8%,transparent))}
+/* glows v2: one soft colour per card, white base, smaller */
+.du{--g1:rgba(61,139,255,.15);--g2:rgba(142,108,255,.17);--gbase:#fff}
+:root[data-theme="dark"] .du{--g1:rgba(61,139,255,.26);--g2:rgba(142,108,255,.3);--gbase:var(--tile)}
+.du .nextup .card,.du .t-dcol,.du .t-dtype,.du .next{box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-theme="dark"] .du .nextup .card,:root[data-theme="dark"] .du .t-dcol,:root[data-theme="dark"] .du .t-dtype,:root[data-theme="dark"] .du .next{box-shadow:none}
+.du .nextup .card{background:radial-gradient(45% 75% at 0% 100%,var(--g1),transparent 70%),var(--gbase)}
+.du .nextup .card:nth-child(2){background:radial-gradient(45% 75% at 100% 0%,var(--g2),transparent 70%),var(--gbase)}
+.du .t-dcol{background:radial-gradient(40% 60% at 100% 100%,var(--g1),transparent 70%),var(--gbase)}
+.du .t-dtype{background:radial-gradient(45% 60% at 100% 0%,var(--g2),transparent 70%),var(--gbase)}
+.du .next{background:radial-gradient(28% 110% at 100% 50%,var(--g2),transparent 72%),radial-gradient(22% 90% at 0% 100%,var(--g1),transparent 70%),var(--gbase)}
+.du .next::before{display:none}
+.du .chips span{background:none;border-color:color-mix(in srgb,#8E6CFF 30%,var(--line))}
 </style>
 
 <div id="app"></div>
@@ -959,7 +971,7 @@ const RESUME="https://drive.google.com/file/d/1GbJpCydifzkirsERXsUSoAH7qi489J3-/
 const LINKEDIN="https://www.linkedin.com/in/jinghanfeng";
 const CASES=[
  {id:"duo",name:"Duoreels",desc:"It takes two. A video app that puts a creator and their editor on the same frame: notes on the exact second, versions passed back until it’s right, and payment when it’s approved. iPhone app in TestFlight beta, web app live for editors.",ctx:"AI Product Studio, ArtCenter · Team of 2 · In beta",year:"2026",page:"case-duo",vid:"p/duo/launch2.mp4",poster:"p/duo/poster2.webp"},
- {id:"h24",name:"24 Hour Home Care",desc:"A client project with 24 Hour Home Care. Families caring for someone with a disability can check care hours left, plan the week with CarePilot and change visits without calling the office.",ctx:"ArtCenter Sponsored Studio",year:"2026",img:IMG.c_24h,page:"case-h24",vid:"h_all.mp4",poster:IMG.pf1},
+ {id:"h24",name:"24 Hour Home Care",desc:"A client project with 24 Hour Home Care. Families caring for someone with a disability can check care hours left, plan the week with CarePilot and change visits without calling the office.",ctx:"ArtCenter Sponsored Studio",year:"2026",img:IMG.c_24h,page:"case-h24",vid:"h_promo.mp4",poster:"h_promo_poster.jpg"},
  {id:"kami",name:"Kami",desc:"An AI co-pilot for product designers. Research, wireframes, hi‑fi screens and restyling happen in one conversation on one canvas, instead of across 16 different tools.",ctx:"AI product · Team of 3",year:"2025",img:IMG.c_kami,page:"case-kami",vid:VID.research},
  {id:"ath",name:"Aether",desc:"AR rehab games for stroke patients in hospital rehab rooms. Reaching, gripping and stepping become short missions, with a score and progress staff can review after each session.",ctx:"AR · Healthcare",year:"2024",img:"p/ath/cover.webp",page:"case-ath",vid:"p/ath/Aether_VR_v3_figma_layout.mp4",poster:"p/ath/ath_vr2_poster.webp"}
 ];
@@ -1091,7 +1103,13 @@ function DRX(root){const box=root.querySelector(".drx");if(!box)return;const red
 }
 
 function duLive(b){const f=document.createElement("iframe");f.src="https://duoreels.app/";f.title="duoreels.app, live";b.replaceWith(f)}
-function duGo(t){const v=document.getElementById("duWalk");if(!v)return;const go=()=>{try{v.currentTime=t}catch(e){}const p=v.play();if(p)p.catch(()=>{})};if(v.readyState>=1)go();else{v.preload="auto";v.addEventListener("loadedmetadata",go,{once:true});v.load()}v.scrollIntoView({behavior:"smooth",block:"center"})}
+const duDark=()=>document.documentElement.dataset.theme==="dark";
+const duV=(d,l)=>duDark()?d:l;
+/* light-mode walkthrough is the white 6:19 cut, so chapter times differ */
+const DU_LT={5:5,30:34,40:51,45:63,95:116,130:156,215:245,250:283,305:345,325:371};
+function duTheme(){const dk=duDark();document.querySelectorAll("video[data-lt]").forEach(v=>{const want=dk?v.dataset.dk:v.dataset.lt;if(v.getAttribute("src")===want)return;const playing=!v.paused;v.poster=dk?v.dataset.pdk:v.dataset.plt;v.setAttribute("src",want);if(v.id!=="duWalk"||playing){v.load();if(playing||v.hasAttribute("data-auto")){const p=v.play();if(p)p.catch(()=>{})}}});document.querySelectorAll("[data-tlt]").forEach(e=>{e.textContent=dk?e.dataset.tdk:e.dataset.tlt})}
+new MutationObserver(duTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+function duGo(t){if(!duDark()&&DU_LT[t]!==undefined)t=DU_LT[t];const v=document.getElementById("duWalk");if(!v)return;const go=()=>{try{v.currentTime=t}catch(e){}const p=v.play();if(p)p.catch(()=>{})};if(v.readyState>=1)go();else{v.preload="auto";v.addEventListener("loadedmetadata",go,{once:true});v.load()}v.scrollIntoView({behavior:"smooth",block:"center"})}
 function caseDuo(){const P="p/duo/";return `<article class="cs du">
  <header class="cs-hero">
   <div class="pills"><span class="pill live">● Beta on TestFlight</span><span class="pill">AI Product Studio, ArtCenter</span><span class="pill">iOS app · web app · site</span></div>
@@ -1101,7 +1119,7 @@ function caseDuo(){const P="p/duo/";return `<article class="cs du">
   <div class="links"><a href="https://duoreels.app" target="_blank" rel="noopener">Visit duoreels.app ↗</a></div>
  </header>
  <div class="du-beta"><div class="db-t"><span class="db-k">Beta is open</span><h3>Try Duoreels on your iPhone</h3><p>The iPhone app is open for testing on TestFlight. Editors can also work on a computer at duoreels.app/app.</p><div class="links"><a href="https://testflight.apple.com/join/TxnSZpbn" target="_blank" rel="noopener">Join the iPhone beta ↗</a><a class="ghost" href="https://duoreels.app/app/" target="_blank" rel="noopener">Open the web app ↗</a></div></div><div class="db-qr"><svg class="qr" role="img" aria-label="QR code for the Duoreels TestFlight beta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h1m3 0h3m1 0h3m2 0h7m-29 1h1m5 0h1m1 0h1m2 0h2m1 0h2m1 0h3m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m3 0h1m1 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h11m-20 1h1m1 0h1m1 0h1m1 0h1m3 0h1m6 0h2m5 0h1m2 0h1m-28 1h1m1 0h2m4 0h1m2 0h2m1 0h3m3 0h3m2 0h1m2 0h1m-29 1h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m3 0h2m1 0h1m1 0h3m-27 1h1m6 0h3m1 0h1m2 0h2m1 0h1m1 0h2m4 0h1m-27 1h4m1 0h3m1 0h1m2 0h1m1 0h3m2 0h4m1 0h1m1 0h2m-27 1h1m1 0h2m2 0h1m3 0h3m2 0h1m2 0h3m2 0h1m2 0h1m-28 1h2m1 0h3m4 0h1m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m-25 1h1m3 0h1m1 0h1m2 0h1m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m-25 1h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h5m1 0h1m1 0h2m-24 1h1m2 0h1m3 0h2m2 0h1m4 0h2m2 0h2m1 0h1m-29 1h1m2 0h1m1 0h3m5 0h2m2 0h1m2 0h1m2 0h2m2 0h2m-28 1h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h4m4 0h1m1 0h1m-28 1h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h3m2 0h5m-17 1h2m1 0h2m3 0h1m3 0h1m3 0h1m1 0h3m-29 1h7m2 0h1m3 0h1m5 0h2m1 0h1m1 0h2m1 0h2m-29 1h1m5 0h1m2 0h5m2 0h3m1 0h1m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h5m1 0h5m-25 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m3 0h2m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h2m5 0h3m2 0h1m-29 1h1m5 0h1m4 0h1m5 0h4m2 0h1m3 0h1m-28 1h7m1 0h2m1 0h1m3 0h3m1 0h3m1 0h3m1 0h2"/></svg><small>Scan with your iPhone camera</small></div></div>
- <div class="vid fl"><video src="${P}launch2.mp4" poster="${P}poster2.webp" autoplay muted loop playsinline data-auto controls aria-label="Duoreels launch video, 45 seconds"></video></div>
+ <div class="vid fl"><video src="${duV(P+"launch2.mp4",P+"launch2-light.mp4")}" poster="${duV(P+"poster2.webp",P+"poster2-light.webp")}" data-dk="${P}launch2.mp4" data-lt="${P}launch2-light.mp4" data-pdk="${P}poster2.webp" data-plt="${P}poster2-light.webp" autoplay muted loop playsinline data-auto controls aria-label="Duoreels launch video, 45 seconds"></video></div>
 
  <section class="ov sec" id="d-ov" data-id="d-ov">
   <div class="ov-top"><span>Overview</span><p>Vicky and I built Duoreels as a two-person team in ArtCenter’s AI Product Studio: research, brand, design, the iPhone app, the web app, the site and the videos. It started from one line we kept hearing from creators: “which part?”</p></div>
@@ -1116,8 +1134,8 @@ function caseDuo(){const P="p/duo/";return `<article class="cs du">
  </section>
 
  <section class="sec" id="d-flow" data-id="d-flow">
-  <div class="blk-h"><div><span class="n">Walkthrough · 5:35</span><h2>One project, start to finish</h2></div><p>A real run through the app on two phones. Vicky is the creator, I’m the editor: she finds me in the Marketplace, we agree on a price, and the video goes from first cut to posted. Jump to any step below.</p></div>
-  <div class="vid fl"><video id="duWalk" src="${P}walk2.mp4" poster="${P}walk-poster.webp" controls preload="none" playsinline aria-label="Duoreels full workflow walkthrough"></video></div>
+  <div class="blk-h"><div><span class="n" data-tdk="Walkthrough · 5:35" data-tlt="Walkthrough · 6:19">${duV("Walkthrough · 5:35","Walkthrough · 6:19")}</span><h2>One project, start to finish</h2></div><p>A real run through the app on two phones. Vicky is the creator, I’m the editor: she finds me in the Marketplace, we agree on a price, and the video goes from first cut to posted. Jump to any step below.</p></div>
+  <div class="vid fl"><video id="duWalk" src="${duV(P+"walk2.mp4",P+"walk-light.mp4")}" poster="${duV(P+"walk-poster.webp",P+"walk-poster-light.webp")}" data-dk="${P}walk2.mp4" data-lt="${P}walk-light.mp4" data-pdk="${P}walk-poster.webp" data-plt="${P}walk-poster-light.webp" controls preload="none" playsinline aria-label="Duoreels full workflow walkthrough"></video></div>
   <div class="du-ch"><button type="button" onclick="duGo(5)"><b>01</b>Editor sets up</button><button type="button" onclick="duGo(30)"><b>02</b>Find an editor</button><button type="button" onclick="duGo(40)"><b>03</b>Agree on terms</button><button type="button" onclick="duGo(45)"><b>04</b>Start a project</button><button type="button" onclick="duGo(95)"><b>05</b>Accept and cut v1</button><button type="button" onclick="duGo(130)"><b>06</b>Review with notes</button><button type="button" onclick="duGo(215)"><b>07</b>Reply and send v2</button><button type="button" onclick="duGo(250)"><b>08</b>Approve and post</button><button type="button" onclick="duGo(305)"><b>09</b>Wrap up</button><button type="button" onclick="duGo(325)"><b>+</b>On desktop</button></div>
  </section>
 
@@ -1170,7 +1188,7 @@ function caseH24(){return `<article class="cs">
   <p class="lead">A mobile app for families caring for someone with a disability. In one place, they can see how many care hours are left, plan the week, and change upcoming visits.</p>
   <div class="meta"><div><span>My role</span>UX/UI design<br>Brand design</div><div><span>Team</span>Gaby Feng<br>Emily Chen<br>Esther Lee<br>Juliet Wu</div><div><span>Timeline</span>Jan – Apr 2026</div><div><span>Client</span>24 Hour Home Care</div></div>
  </header>
- <div class="vid fl"><video src="h_all.mp4" poster="${IMG.pf1}" autoplay muted loop playsinline data-auto controls aria-label="Product walkthrough of all five flows"></video></div>
+ <div class="vid fl"><video src="h_promo.mp4" poster="h_promo_poster.jpg" autoplay muted loop playsinline data-auto controls aria-label="24 Hour Home Care promo video"></video></div>
 
  <section class="ov sec" id="c-ov" data-id="c-ov">
   <div class="ov-top"><span>Overview</span><p>This is an ArtCenter Sponsored Studio with 24 Hour Home Care. They provide in-home care for people with disabilities. Our team of four designed a mobile app for the families who care for them.</p></div>
@@ -1183,18 +1201,16 @@ function caseH24(){return `<article class="cs">
 
  <section class="sec" id="c-app" data-id="c-app" style="gap:clamp(56px,7vw,96px)">
   <div class="app-h"><h2>The app</h2><p>What families used to call about, now in the app.</p></div>
-  <div class="feat"><div class="ft"><span class="n">01</span><h3>See your hours at a glance</h3><p>The home screen shows how many care hours are used, scheduled and left this month: the question families used to call about most.</p></div>
-   <div class="media blue">${phone(IMG.s_home,"Home with 170 hours ready")}${phone(IMG.s_homeHours,"Home with hours remaining")}</div></div>
-  <div class="feat flip"><div class="ft"><span class="n">02</span><h3>Let CarePilot plan the week</h3><p>Pick the times and caregivers that work. CarePilot builds a weekly schedule that uses the hours before they expire.</p></div>
+  <div class="feat"><div class="ft"><span class="n">Flow 1</span><h3>Let CarePilot plan the week</h3><p>Pick the times and caregivers that work. CarePilot builds a weekly schedule that uses the hours before they expire.</p></div>
    <div class="vid fl"><video src="h_flow1.mp4" poster="${IMG.pf1}" autoplay muted loop playsinline data-auto aria-label="Flow 1: plan the week with CarePilot"></video></div></div>
-  <div class="feat"><div class="ft"><span class="n">03</span><h3>Answers without the phone call</h3><p>A help center and AI assistant cover everyday questions. Urgent issues go straight to a supervisor.</p></div>
+  <div class="feat flip"><div class="ft"><span class="n">Flow 2</span><h3>Answers without the phone call</h3><p>A help center and AI assistant cover everyday questions. Urgent issues go straight to a supervisor.</p></div>
    <div class="vid fl"><video src="h_flow2.mp4" poster="${IMG.pf2}" autoplay muted loop playsinline data-auto aria-label="Flow 2: get help without a phone call"></video></div></div>
-  <div class="feat flip"><div class="ft"><span class="n">04</span><h3>Add a caregiver</h3><p>Nominate someone you trust or ask for an agency match. A short form replaces the phone call.</p></div>
+  <div class="feat"><div class="ft"><span class="n">Flow 3</span><h3>Add a caregiver</h3><p>Nominate someone you trust or ask for an agency match. A short form replaces the phone call.</p></div>
    <div class="vid fl"><video src="h_flow3.mp4" poster="${IMG.pf3}" autoplay muted loop playsinline data-auto aria-label="Flow 3: add a new caregiver"></video></div></div>
  </section>
 
  <section class="mine sec" id="c-mine" data-id="c-mine">
-  <div class="mine-top"><div class="ft"><span class="n">05 <span class="pill my">My part</span></span><h3>Change a visit or caregiver</h3></div>
+  <div class="mine-top"><div class="ft"><span class="n">Flow 4 <span class="pill my">My part</span></span><h3>Change a visit or caregiver</h3></div>
    <div class="ft"><p>Open a visit, edit the tasks for that day, or ask for a different caregiver, then see the request’s status, all without calling.</p></div></div>
   <div class="vid fl"><video src="h_flow4.mp4" poster="${IMG.pf4}" autoplay muted loop playsinline data-auto aria-label="Flow 4: edit a visit or switch caregiver"></video></div>
   <div class="steps">
@@ -1205,7 +1221,7 @@ function caseH24(){return `<article class="cs">
   </div>
  </section>
 
- <div class="feat"><div class="ft"><span class="n">06</span><h3>Renewal, without the chasing</h3><p>Families follow the care plan renewal step by step, with every document in one place.</p></div>
+ <div class="feat"><div class="ft"><span class="n">Flow 5</span><h3>Renewal, without the chasing</h3><p>Families follow the care plan renewal step by step, with every document in one place.</p></div>
   <div class="vid fl"><video src="h_flow5.mp4" poster="${IMG.pf5}" autoplay muted loop playsinline data-auto aria-label="Flow 5: track the care plan renewal"></video></div></div>
 
  <section class="sec" id="c-brand" data-id="c-brand" style="gap:0">
